@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adivina el Número</title>
+    <style>
+        /* Fondo oscuro tecnológico */
+        body {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            background: #0a0a0a;
+            background-image: linear-gradient(45deg, #1a1a1a 25%, transparent 25%), 
+                              linear-gradient(-45deg, #1a1a1a 25%, transparent 25%);
+            background-size: 10px 10px;
+            margin: 0;
+            padding: 50px 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Caja con efecto neón morado */
+       .caja {
+            background-color: #111;
+            max-width: 400px;
+            margin: auto;
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 2px solid #bd00ff;
+            box-shadow: 0 0 20px #bd00ff, 0 0 40px rgba(189, 0, 255, 0.5);
+            text-align: center;
+        }
+
+        /* Título con brillo */
+        h1 {
+            color: #fff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #bd00ff, 0 0 20px #bd00ff;
+        }
+
+        /* Texto descriptivo */
+        p {
+            color: #ccc;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+
+        /* Input estilo oscuro */
+        input {
+            background: #222;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+            width: 120px;
+            text-align: center;
+            border: 2px solid #555;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00fff2;
+            box-shadow: 0 0 10px #00fff2;
+        }
+
+        /* Botones con estilo Cyber */
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+       .btn-comprobar {
+            background: #00fff2;
+            color: #000;
+            box-shadow: 0 0 15px #00fff2;
+        }
+
+       .btn-comprobar:hover {
+            background: #00b8b0;
+            transform: scale(1.05);
+        }
+
+       .btn-reiniciar {
+            background: #ff2a6d;
+            box-shadow: 0 0 15px #ff2a6d;
+        }
+
+       .btn-reiniciar:hover {
+            background: #c71f52;
+            transform: scale(1.05);
+        }
+
+        /* Resultado */
+        #resultado {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 30px;
+            text-shadow: 0 0 5px currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="caja">
+        <h1>🎮 Adivina el Número</h1>
+        <p>Ingresa un número entre 1 y 20:</p>
+
+        <input type="number" id="numeroUsuario" min="1" max="20">
+        <br><br>
+
+        <button class="btn-comprobar" onclick="comprobar()">✅ ¡COMPROBAR!</button>
+        <button class="btn-reiniciar" onclick="reiniciar()">🔄 REINICIAR</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        // Generar número secreto entre 1 y 20
+        let numeroSecreto = Math.floor(Math.random() * 20) + 1;
+
+        function comprobar() {
+            let valorUsuario = document.getElementById("numeroUsuario").value;
+            let usuario = parseInt(valorUsuario);
+            let res = document.getElementById("resultado");
+
+            // Validar que sea un número válido
+            if (isNaN(usuario) || usuario < 1 || usuario > 20) {
+                res.innerHTML = "⚠️ Solo números del 1 al 20";
+                res.style.color = "orange";
+                return;
+            }
+
+            // Lógica del juego
+            if (usuario < numeroSecreto) {
+                res.innerHTML = "📈 Cantidad mayor";
+                res.style.color = "#00fff2";
+            }
+            else if (usuario > numeroSecreto) {
+                res.innerHTML = "📉 Cantidad menor";
+                res.style.color = "#ff2a6d";
+            }
+            else {
+                res.innerHTML = "✅ ACERTASTE el número";
+                res.style.color = "#39ff14";
+            }
+        }
+
+        function reiniciar() {
+            // Generar nuevo número
+            numeroSecreto = Math.floor(Math.random() * 20) + 1;
+            // Limpiar
+            document.getElementById("numeroUsuario").value = "";
+            document.getElementById("resultado").innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>
